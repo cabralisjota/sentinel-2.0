@@ -1,3 +1,85 @@
+<!-- sentinel-v3-preview -->
+
+# Sentinel 3.0
+
+**Integrated Security Operations Platform**
+Development Preview | December 2026
+
+Sentinel is an independently developed Python-based
+cybersecurity platform exploring the architecture
+and workflows of a Security Operations Centre (SOC).
+
+## Core capabilities
+
+- Multi-source SIEM event collection and normalization
+- SQLite persistence and SHA-256 deduplication
+- MITRE ATT&CK detection engineering
+- Persistent alerts and forensic timelines
+- Threat hunting and SOAR automation
+- Elasticsearch and Elastic Cloud integration
+- ECS security event transformation
+- ES|QL threat hunting
+- Native Elastic Security detection rules
+- Kibana alert investigation
+- JSON evidence export and integrity verification
+- Pre-publication secret scanning
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Security Events] --> B[Sentinel SIEM]
+    B --> C[Detection Engine]
+    C --> D[Threat Hunting]
+    D --> E[SOAR Playbooks]
+    B --> F[ECS Adapter]
+    F --> G[Elasticsearch]
+    G --> H[Elastic Security]
+    H --> I[Kibana Alerts]
+    I --> J[Evidence Export]
+```
+
+## Experimental validation
+
+A synthetic authentication exercise generated
+a high-severity Elastic Security alert after
+five authentication failures from one source IP.
+
+- Rule: SENT-ELASTIC-001
+- Severity: High
+- Risk score: 75
+- Automated alert generation: Verified
+- JSON evidence export: Verified
+- Test cases: 73 previously reported passing
+
+[View sanitized detection evidence](portfolio/elastic/synthetic_detection_alert.json)
+
+## Technologies
+
+Python, Flask, SQLite, Elasticsearch, Kibana,
+Elastic Security, ES|QL, REST APIs,
+MITRE ATT&CK, SHA-256, Git and Termux.
+
+## Development roadmap
+
+- Integrated SOC dashboard
+- KQL and Kibana visualization
+- Endpoint detection and response
+- Advanced digital forensics
+- NIST cybersecurity framework
+- OT and industrial cybersecurity
+
+## Project scope
+
+Sentinel is an experimental cybersecurity platform
+for authorized security testing and education.
+
+The new modules are not yet fully integrated
+into the original Flask dashboard and are not
+intended as a production-certified SIEM.
+
+<!-- end-sentinel-v3-preview -->
+
 <!-- portfolio-overview:start -->
 
 # 🛡️ Sentinel 2.0
