@@ -1,3 +1,4 @@
+from access_soc import managed_connection
 """Temporary-data regression tests for the permanent Unified Access SOC v2 plugin."""
 import importlib.util
 import json
@@ -83,7 +84,7 @@ class UnifiedSOCTests(unittest.TestCase):
         self.assertEqual(same_case['case']['status'], 'resolved')
         self.assertEqual(same_case['notes'][0]['note'], 'Reviewed from SOC.')
         self.assertEqual(self.state()['counts']['open_cases'], 0)
-        with sqlite3.connect(self.lab.config['DATABASE']) as db:
+        with managed_connection(self.lab.config['DATABASE']) as db:
             actor, details = db.execute("SELECT actor,details FROM audit WHERE actor='unified-soc-admin'").fetchone()
         self.assertEqual(actor, 'unified-soc-admin')
         self.assertEqual(json.loads(details)['after'], 'resolved')
@@ -108,7 +109,7 @@ class UnifiedSOCTests(unittest.TestCase):
 
     def test_failed_audit_insert_rolls_back_case_and_note(self):
         self.lab_post('/api/scenarios', {'name': 'revoked_badge'})
-        with sqlite3.connect(self.lab.config['DATABASE']) as db:
+        with managed_connection(self.lab.config['DATABASE']) as db:
             db.execute('DROP TABLE audit')
         result = self.client.post('/api/access-soc/cases/1', json={'status': 'resolved', 'note': 'Must roll back.'},
                                   headers={'X-CSRF-Token': self.csrf})
@@ -125,7 +126,7 @@ class UnifiedSOCTests(unittest.TestCase):
         signals = self.state()['correlations']
         self.assertEqual(len(signals), 1)
         self.assertEqual(signals[0]['rule'], 'MULTI_DOOR_DENIALS')
-        with sqlite3.connect(self.lab.config['DATABASE']) as db:
+        with managed_connection(self.lab.config['DATABASE']) as db:
             db.execute('UPDATE events SET ts=ts-121 WHERE id=1')
         self.assertEqual(self.state()['correlations'], [])
 

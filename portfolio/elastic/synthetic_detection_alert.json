@@ -1,0 +1,14 @@
+[
+  {
+    "environment": "synthetic cybersecurity lab",
+    "timestamp": "2026-12-26T06:08:32.498Z",
+    "rule_id": "SENT-ELASTIC-001",
+    "rule_name": "Sentinel - Repeated Authentication Failures",
+    "severity": "high",
+    "risk_score": 75.0,
+    "status": "open",
+    "source_ip": "198.51.100.10",
+    "host": "rule-lab-server",
+    "failures": 5
+  }
+]

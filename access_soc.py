@@ -22,6 +22,19 @@ from flask import abort, g, jsonify, make_response, render_template_string, requ
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 from werkzeug.security import check_password_hash
 
+
+from contextlib import contextmanager
+
+@contextmanager
+def managed_connection(*args, **kwargs):
+    db = sqlite3.connect(*args, **kwargs)
+    try:
+        with db:
+            yield db
+    finally:
+        db.close()
+
+
 VERSION = '2.0.0'
 COOKIE = 'sentinel_access_soc_v2'
 STATUSES = {'open', 'investigating', 'resolved'}
@@ -113,7 +126,7 @@ def register_access_soc(app):
             output.write(secrets.token_hex(32))
     signer = URLSafeTimedSerializer(secret_file.read_text().strip(), salt='unified-access-soc-v2')
     security_path = state_dir / 'security.db'
-    with sqlite3.connect(security_path) as security:
+    with managed_connection(security_path) as security:
         security.execute('CREATE TABLE IF NOT EXISTS login_failures(ts REAL NOT NULL)')
     app.extensions['unified_access_soc_v2'] = {'database': db_path, 'version': VERSION}
 
@@ -259,18 +272,18 @@ def register_access_soc(app):
         if stored is None:
             return api_error('Access Lab login.json is unavailable. Start Access Lab first.', 503)
         now = time.time()
-        with sqlite3.connect(security_path) as db:
+        with managed_connection(security_path) as db:
             db.execute('DELETE FROM login_failures WHERE ts<?', (now - 60,))
             failures = db.execute('SELECT count(*) FROM login_failures').fetchone()[0]
         if failures >= 10:
             return api_error('Too many attempts. Wait one minute.', 429)
         password = request.form.get('password', '')
         if len(password) > 200 or not check_password_hash(stored, password):
-            with sqlite3.connect(security_path) as db:
+            with managed_connection(security_path) as db:
                 db.execute('INSERT INTO login_failures VALUES(?)', (now,))
             return render_template_string(PAGE, nonce=g.access_soc_nonce, operator=False, csrf=expected,
                                           error='Incorrect Access Lab password.', available=True), 401
-        with sqlite3.connect(security_path) as db:
+        with managed_connection(security_path) as db:
             db.execute('DELETE FROM login_failures')
         operator = {'kind': 'operator', 'csrf': secrets.token_urlsafe(24),
                     'credential': hashlib.sha256(stored.encode()).hexdigest()}
