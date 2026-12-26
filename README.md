@@ -1,3 +1,19 @@
+## Sentinel 3.1 — Integrated SOC Dashboard
+
+- Mobile-friendly SOC analyst workspace.
+- SIEM event monitoring and filtering.
+- Five custom detection rules.
+- Four MITRE ATT&CK-mapped rules.
+- Three unique ATT&CK techniques.
+- Interactive incident investigations.
+- Evidence timelines and SOAR playbooks.
+- Elastic Security evidence and ECS inspection.
+- Read-only synthetic lab with human approval safeguards.
+
+The SOC dashboard is available at `/soc-demo`.
+All demonstration events are synthetic.
+
+
 <!-- sentinel-v3-preview -->
 
 # Sentinel 3.0
