@@ -30,20 +30,6 @@ https://sentinel-2-0.onrender.com/soc-demo
 All displayed demonstration events are synthetic.
 
 
-## Portfolio screenshots
-
-<!-- portfolio-screenshots -->
-
-![01-global-dashboard](portfolio/screenshots/01-global-dashboard.jpg)
-
-![02-soc-metrics](portfolio/screenshots/02-soc-metrics.jpg)
-
-![03-mitre-detection-queue](portfolio/screenshots/03-mitre-detection-queue.jpg)
-
-![04-threat-hunting](portfolio/screenshots/04-threat-hunting.jpg)
-
-![05-incident-soar](portfolio/screenshots/05-incident-soar.jpg)
-
 ## Current architecture
 
 | Component | Function |
