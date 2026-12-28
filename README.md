@@ -101,3 +101,7 @@ Not a production-certified SIEM or EDR.
 See [CHANGELOG.md](CHANGELOG.md).
 
 Developer: Jesse Chase / cabralisjota
+
+## Incident investigation portfolio
+
+[Incident report: login after repeated failures](portfolio/incidents/SENT-003-login-after-failures.md)

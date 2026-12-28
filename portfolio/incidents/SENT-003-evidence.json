@@ -1,0 +1,85 @@
+{
+  "environment": "Synthetic cybersecurity lab",
+  "provenance": "Regenerated from Sentinel SOC demo snapshot",
+  "alert": {
+    "alert_id": "de343463f751b9e92bfb250bf4b01f6761e4d428cd052fe4e86a96e0f234cc6e",
+    "rule_id": "SENT-003",
+    "title": "Login after repeated failures",
+    "severity": "high",
+    "mitre_attack": "T1110",
+    "timestamp": "2026-12-26T15:00:05.000000+00:00",
+    "source_ip": "192.0.2.10",
+    "asset": "lab-server",
+    "evidence": [
+      "099282065ecd139529d02be4c0ab70f8c5c177c6fbe4bb62da56cdd863ac75c1",
+      "4b3890ffb4c501e1a7010c2c5ffb6846dbb8b451b553a97b473a1fb566d65c3b",
+      "59adf1d00c3f4e002eeeebf5147b0b1c1051ec7535a05c9913fa488cd9e3cf33",
+      "8e9f91a58caf399c432857df7c122f2613a5b5286668b316758bbd22ae700395",
+      "a310d01774932ba51552e721690c784dd4a6f6f6bc3b02556bd8b1bfaa5d6647",
+      "e04fa25060ae79495b75108451f2b91fc57f32c5ec7c1b19771ef05f7c75b3c4"
+    ],
+    "status": "open"
+  },
+  "events": [
+    {
+      "id": "a310d01774932ba51552e721690c784dd4a6f6f6bc3b02556bd8b1bfaa5d6647",
+      "timestamp": "2026-12-26T15:00:00.000000+00:00",
+      "source": "authentication",
+      "category": "failed_login",
+      "severity": "medium",
+      "source_ip": "192.0.2.10",
+      "asset": "lab-server",
+      "message": "Demo login failure 1"
+    },
+    {
+      "id": "59adf1d00c3f4e002eeeebf5147b0b1c1051ec7535a05c9913fa488cd9e3cf33",
+      "timestamp": "2026-12-26T15:00:01.000000+00:00",
+      "source": "authentication",
+      "category": "failed_login",
+      "severity": "medium",
+      "source_ip": "192.0.2.10",
+      "asset": "lab-server",
+      "message": "Demo login failure 2"
+    },
+    {
+      "id": "4b3890ffb4c501e1a7010c2c5ffb6846dbb8b451b553a97b473a1fb566d65c3b",
+      "timestamp": "2026-12-26T15:00:02.000000+00:00",
+      "source": "authentication",
+      "category": "failed_login",
+      "severity": "medium",
+      "source_ip": "192.0.2.10",
+      "asset": "lab-server",
+      "message": "Demo login failure 3"
+    },
+    {
+      "id": "e04fa25060ae79495b75108451f2b91fc57f32c5ec7c1b19771ef05f7c75b3c4",
+      "timestamp": "2026-12-26T15:00:03.000000+00:00",
+      "source": "authentication",
+      "category": "failed_login",
+      "severity": "medium",
+      "source_ip": "192.0.2.10",
+      "asset": "lab-server",
+      "message": "Demo login failure 4"
+    },
+    {
+      "id": "099282065ecd139529d02be4c0ab70f8c5c177c6fbe4bb62da56cdd863ac75c1",
+      "timestamp": "2026-12-26T15:00:04.000000+00:00",
+      "source": "authentication",
+      "category": "failed_login",
+      "severity": "medium",
+      "source_ip": "192.0.2.10",
+      "asset": "lab-server",
+      "message": "Demo login failure 5"
+    },
+    {
+      "id": "8e9f91a58caf399c432857df7c122f2613a5b5286668b316758bbd22ae700395",
+      "timestamp": "2026-12-26T15:00:05.000000+00:00",
+      "source": "authentication",
+      "category": "successful_login",
+      "severity": "info",
+      "source_ip": "192.0.2.10",
+      "asset": "lab-server",
+      "message": "Demo login success"
+    }
+  ]
+}
