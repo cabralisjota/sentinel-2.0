@@ -1,0 +1,71 @@
+{
+  "incident": "SENT-003",
+  "environment": "synthetic lab",
+  "mitre_attack": "T1110",
+  "classification": "potential account compromise",
+  "confirmed_compromise": false,
+  "containment_executed": false,
+  "event_count": 6,
+  "events": [
+    {
+      "@timestamp": "2026-12-26T15:00:00.000000+00:00",
+      "source.ip": "192.0.2.10",
+      "host.name": "lab-server",
+      "event.category": [
+        "authentication"
+      ],
+      "event.action": "failed_login",
+      "event.outcome": "failure"
+    },
+    {
+      "@timestamp": "2026-12-26T15:00:01.000000+00:00",
+      "source.ip": "192.0.2.10",
+      "host.name": "lab-server",
+      "event.category": [
+        "authentication"
+      ],
+      "event.action": "failed_login",
+      "event.outcome": "failure"
+    },
+    {
+      "@timestamp": "2026-12-26T15:00:02.000000+00:00",
+      "source.ip": "192.0.2.10",
+      "host.name": "lab-server",
+      "event.category": [
+        "authentication"
+      ],
+      "event.action": "failed_login",
+      "event.outcome": "failure"
+    },
+    {
+      "@timestamp": "2026-12-26T15:00:03.000000+00:00",
+      "source.ip": "192.0.2.10",
+      "host.name": "lab-server",
+      "event.category": [
+        "authentication"
+      ],
+      "event.action": "failed_login",
+      "event.outcome": "failure"
+    },
+    {
+      "@timestamp": "2026-12-26T15:00:04.000000+00:00",
+      "source.ip": "192.0.2.10",
+      "host.name": "lab-server",
+      "event.category": [
+        "authentication"
+      ],
+      "event.action": "failed_login",
+      "event.outcome": "failure"
+    },
+    {
+      "@timestamp": "2026-12-26T15:00:06.000000+00:00",
+      "source.ip": "192.0.2.10",
+      "host.name": "lab-server",
+      "event.category": [
+        "authentication"
+      ],
+      "event.action": "successful_login",
+      "event.outcome": "success"
+    }
+  ]
+}
